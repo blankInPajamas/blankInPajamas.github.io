@@ -110,8 +110,17 @@ function inline(s) {
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => link(u.replace(/&amp;/g, "&"), t, true));
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => link(u.replace(/&amp;/g, "&"), t, true))
+    .replace(/&lt;br\s*\/?&gt;/gi, "<br>");
 }
+
+// Split a text value into paragraphs: "<br>" and indented list items each start a new paragraph.
+const paragraphs = (v) =>
+  (Array.isArray(v) ? v : [v])
+    .flatMap((x) => String(x || "").split(/\s*<br\s*\/?>\s*/i))
+    .map((x) => x.trim())
+    .filter(Boolean);
+const ptags = (v) => paragraphs(v).map((t) => `<p>${inline(t)}</p>`).join("");
 
 const isExternal = (url) => /^https?:\/\//i.test(url);
 function link(url, label, labelIsHtml = false) {
@@ -162,13 +171,14 @@ const empty = () => `<p class="muted">Nothing here yet.</p>`;
 const renderers = {
   "about-me"(s) {
     const f = s.fields;
-    let out = "";
-    if (has(f.summary)) out += `<p class="lead entry" style="--i:0">${inline(text(f.summary))}</p>`;
-    if (has(f["sub-summary"])) out += `<p class="entry" style="--i:1">${inline(text(f["sub-summary"]))}</p>`;
-    if (has(f.paragraph)) out += `<p class="entry" style="--i:2">${inline(text(f.paragraph))}</p>`;
-    if (has(f.text)) out += f.text.map((t, i) => `<p class="entry" style="--i:${3 + i}">${inline(t)}</p>`).join("");
+    let i = 0;
+    const ps = (v, cls = "") =>
+      paragraphs(v)
+        .map((t) => `<p class="entry${cls ? " " + cls : ""}" style="--i:${i++}">${inline(t)}</p>`)
+        .join("");
+    let out = ps(f.summary, "lead") + ps(f["sub-summary"]) + ps(f.paragraph) + ps(f.text);
     if (has(f.interests))
-      out += `<div class="entry" style="--i:5"><h3 class="label">Interests</h3>${bullets(list(f.interests), "arrows")}</div>`;
+      out += `<div class="entry" style="--i:${i}"><h3 class="label">Interests</h3>${bullets(list(f.interests), "arrows")}</div>`;
     return out || empty();
   },
 
@@ -185,7 +195,7 @@ const renderers = {
             has(f.doi) && pill(f.doi, `<span class="pill-label">DOI</span><span class="doi-id">${esc(doiId(f.doi))}</span><span aria-hidden="true">↗</span>`, "pill-doi"),
             has(f.page) && pill(f.page, "Read paper →"),
           ]) +
-          (has(f.abstract) ? `<p>${inline(text(f.abstract))}</p>` : "") +
+          ptags(f.abstract) +
           details(f.highlights, "Highlights");
         return row(f.status, body, i);
       })
@@ -200,7 +210,7 @@ const renderers = {
         const body =
           `<h3>${inline(f.role || e.title)}</h3>` +
           `<p class="muted">${esc(e.title)}${has(f.location) ? ` · ${inline(f.location)}` : ""}</p>` +
-          (has(f.work) ? `<p>${inline(text(f.work))}</p>` : "") +
+          ptags(f.work) +
           details(f.highlights, "Highlights");
         return row(f.date, body, i);
       })
@@ -235,7 +245,7 @@ const renderers = {
         if (!has(f.repo)) doc.warnings.push(`project "${e.title}" has no Repo:, so no GitHub link is shown`);
         const body =
           `<h3>${esc(e.title)}</h3>` +
-          (has(f.summary) ? `<p>${inline(text(f.summary))}</p>` : "") +
+          ptags(f.summary) +
           media(f.media, e.title) +
           tags(f.tech) +
           linksRow([has(f.repo) && pill(f.repo, `${/github\.com/i.test(f.repo) ? "GitHub" : "Repository"} <span aria-hidden="true">↗</span>`)]) +
@@ -251,7 +261,7 @@ const renderers = {
         const prUrl = has(f.repo) && pr ? `${f.repo.replace(/\/$/, "")}/pull/${pr}` : null;
         const body =
           `<h3>${esc(e.title)}${pr ? ` <span class="muted">PR #${esc(pr)}</span>` : ""}</h3>` +
-          (has(f.summary) ? `<p>${inline(text(f.summary))}</p>` : "") +
+          ptags(f.summary) +
           tags(f.tech) +
           linksRow([
             has(f.repo) && pill(f.repo, `${/github\.com/i.test(f.repo) ? "GitHub" : "Repository"} <span aria-hidden="true">↗</span>`),
@@ -293,7 +303,7 @@ const renderers = {
         const f = e.fields;
         const body =
           `<h3>${has(f.award) ? `${inline(f.award)} <span class="muted">—</span> ` : ""}${esc(e.title)}</h3>` +
-          (has(f.summary) ? `<p>${inline(text(f.summary))}</p>` : "");
+          ptags(f.summary);
         return row(f.year, body, i);
       })
       .join("");
@@ -331,7 +341,14 @@ function build() {
   const p = doc.profile;
   const name = p.name || "Portfolio";
   const ids = doc.titles.map(slug);
-  const defaultId = ids.includes("about-me") ? "about-me" : ids[0];
+  // "Home" (Profile field): sections shown together on the default view, e.g. "About me, Research".
+  let home = list(p.home).map(slug).filter((id) => {
+    if (ids.includes(id)) return true;
+    doc.warnings.push(`Profile "Home:" names "${id}", which is not in ## Titles`);
+    return false;
+  });
+  if (!home.length) home = [ids.includes("about-me") ? "about-me" : ids[0]];
+  const defaultId = home[0];
 
   const nav = doc.titles
     .map((t, i) => {
@@ -344,7 +361,7 @@ function build() {
     .map((t) => {
       const s = doc.sections[slug(t)];
       const render = renderers[s.id] || renderGeneric;
-      return `<section class="panel${s.id === defaultId ? " active" : ""}" id="${s.id}" aria-labelledby="${s.id}-title">
+      return `<section class="panel${home.includes(s.id) ? " active" : ""}" id="${s.id}" aria-labelledby="${s.id}-title">
         <h2 class="panel-title" id="${s.id}-title">${esc(s.name)}</h2>
         ${render(s, doc)}
       </section>`;
@@ -355,6 +372,7 @@ function build() {
     has(p.email) && `<li><a href="mailto:${esc(p.email)}" data-copy="${esc(p.email)}">${esc(p.email)}</a><span class="copied" aria-live="polite"></span></li>`,
     has(p.github) && `<li>${link(p.github, "GitHub ↗")}</li>`,
     has(p.linkedin) && `<li>${link(/^https?:/.test(p.linkedin) ? p.linkedin : `https://www.linkedin.com/in/${p.linkedin.replace(/^\/|\/$/g, "")}`, "LinkedIn ↗")}</li>`,
+    has(p["google-scholar"]) && `<li>${link(p["google-scholar"], "Scholar ↗")}</li>`,
     has(p.orcid) && `<li>${link(/^https?:/.test(p.orcid) ? p.orcid : `https://orcid.org/${p.orcid}`, "ORCID ↗")}</li>`,
   ]
     .filter(Boolean)
@@ -377,7 +395,7 @@ function build() {
     url: p["site-url"] || undefined,
     email: p.email ? `mailto:${p.email}` : undefined,
     jobTitle: p.tagline || undefined,
-    sameAs: [p.github, p.linkedin, p.orcid && (/^https?:/.test(p.orcid) ? p.orcid : `https://orcid.org/${p.orcid}`)].filter(has),
+    sameAs: [p.github, p.linkedin, p["google-scholar"], p.orcid && (/^https?:/.test(p.orcid) ? p.orcid : `https://orcid.org/${p.orcid}`)].filter(has),
   };
 
   const vars = {
@@ -392,6 +410,8 @@ function build() {
     nav,
     contacts,
     sections,
+    home: home.join(" "),
+    "home-class": home.length > 1 ? " home" : "",
     "json-ld": JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
     year: String(new Date().getFullYear()),
   };

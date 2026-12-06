@@ -9,9 +9,11 @@
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
   var desktop = window.matchMedia("(min-width: 900px)");
-  var defaultId = panels.some(function (p) { return p.id === "about-me"; })
-    ? "about-me"
-    : panels[0] && panels[0].id;
+  var main = document.querySelector(".content");
+  // Sections shown together on the default view (from "Home:" in information.md).
+  var home = (main.getAttribute("data-home") || "").split(" ").filter(Boolean);
+  if (!home.length && panels[0]) home = [panels[0].id];
+  var defaultId = home[0];
 
   /* ---------- 1. sections ---------- */
 
@@ -19,7 +21,11 @@
     var target = document.getElementById(id);
     if (!target || !target.classList.contains("panel")) id = defaultId;
 
-    panels.forEach(function (p) { p.classList.toggle("active", p.id === id); });
+    var isHome = id === defaultId;
+    main.classList.toggle("home", isHome && home.length > 1);
+    panels.forEach(function (p) {
+      p.classList.toggle("active", isHome ? home.indexOf(p.id) !== -1 : p.id === id);
+    });
     navLinks.forEach(function (a) {
       if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");

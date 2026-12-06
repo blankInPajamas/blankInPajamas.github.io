@@ -83,6 +83,9 @@ Rules:
 - Fields left empty (e.g. `- DOI:`) are skipped on the page.
 - `<!-- ... -->` comments are ignored. Wrap an entry in a comment to hide it without deleting it.
 - Values support `[text](url)`, `**bold**`, `*italic*` and `` `code` ``.
+- In long text fields (Paragraph, Summary, Abstract, Work), `<br>` starts a new paragraph.
+- `Home:` in the Profile lists the sections shown on the default view (e.g. `About me, Research`).
+  On wide screens they appear side by side; clicking another section shows it on its own.
 - About me is shown by default. On desktop the left column stays fixed and the right side shows one
   section at a time; on small screens every section is shown one after another.
 
@@ -90,7 +93,7 @@ Rules:
 
 | Section | Fields |
 |---|---|
-| `# Profile` | Name, Handle, Headline, Tagline, Picture, Picture alt, Email, ORCID, LinkedIn, GitHub, Site URL |
+| `# Profile` | Name, Handle, Headline, Tagline, Picture, Picture alt, Email, ORCID, Google Scholar, LinkedIn, GitHub, Site URL, Home |
 | About me | (no `###` entries) Summary, Sub-summary, Interests (list), Paragraph |
 | Research | DOI, Author status, Status, Abstract, Page (link to a page in `research/`), Highlights (list) |
 | Experience | Date, Role, Location, Work, Highlights (list) |

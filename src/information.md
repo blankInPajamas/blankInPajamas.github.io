@@ -21,15 +21,19 @@
 # Profile
 - Name: Ishmam Ahmed
 - Handle: blankInPajamas
-- Headline: I build what runs underneath.
-- Tagline: Backend & security engineer from Dhaka.
+- Headline: Working with covert channels, and wardens that catch them.
+- Tagline: Information hiding & network security
 - Picture: img/ishmam-pfp-plushie.png
 - Picture alt: Plushie-style portrait of Ishmam Ahmed
 - Email: ahmedishmam59@gmail.com
-- ORCID:
+- ORCID: https://orcid.org/0009-0005-6133-6995
+- Google Scholar: https://scholar.google.com/citations?user=HhiJjDcAAAAJ&hl=en&oi=sra
 - LinkedIn: https://www.linkedin.com/in/ishmam-ahmed-95a3562b0/
 - GitHub: https://github.com/blankInPajamas
 - Site URL: https://blankinpajamas.github.io/
+
+<!-- Home: sections shown side by side on the default view (desktop). -->
+- Home: About me, Research
 
 ## Titles
 <!-- Order here = navbar order. Every title needs a matching ## section below. -->
@@ -45,13 +49,14 @@
 ## About me
 <!-- Fields directly under the section (no ### entries). -->
 - Summary: I am **Ishmam Ahmed**, also known as blankInPajamas.
-- Sub-summary: Backend and cloud-focused engineer from Bangladesh.
+- Sub-summary: 
 - Interests:
-  - Networking
-  - Cyber security
-  - Linux & self-hosting
-  - Making the occasional game
-- Paragraph: I like knowing what happens on the wire. I build self-hosted infrastructure, security tooling and, once in a while, a game. Right now I am working on real-time data dashboards and network steganography research.
+  - Steganography
+  - Information hiding
+  - Network security
+  - Digital Forensics
+  - Malware analysis
+- Paragraph: I like knowing what happens on the wire. I study information hiding in network protocols and media codecs: how covert channels are built, and how to detect them.<br>My recent work found a bounded covert channel in Opus CELT-to-SILK transitions (submitted to SPIN 2027, preprint available). I'm now building adaptive network covert channels and the steganalysis wardens that catch them. Before research, I built security tooling: a self-hosted SIEM in Go and a real-time packet analyzer.
 
 
 ## Research
@@ -59,16 +64,30 @@
 
 ### Exploiting Transition-Associated Redundant CELT Frames for Data Embedding in the Opus Audio Codec
 - DOI: https://dx.doi.org/10.2139/ssrn.7694979
-- Author status:
+- Author status: First Author (with A.S.K.Pathan)
 - Status: Submitted to SPIN 2027
 - Abstract: A bounded covert channel hidden in the zero-padded tail that libopus emits during CELT-to-SILK mode transitions.
 - Page:
 - Highlights:
-  - Identified a deterministic 36-byte zero-padded tail during CELT-to-SILK mode transitions in libopus (v1.5.2 & v1.6.1), uncovering a covert channel supporting 288–368 bits per stream
+  - Identified a deterministic 36-byte zero-padded tail during CELT-to-SILK mode transitions in two versions of libopus, uncovering a covert channel supporting 288–368 bits per stream
   - Engineered payload injection via write-offset truncation, preserving bit-identical PCM output with 100% payload recovery in controlled scenarios
   - Evaluated cross-domain detectability and robustness, formalising trailing-zero inspection boundaries to mitigate protocol-level side-channel leakage
 
-### HMM-Guided Hybrid Network Steganography
+### Does Structure Matter? An Empirical Study of Data Flow Graphs in Transformers for Decompiled Android Bytecode
+- DOI:
+- Author status: Third author (with H. M. Abdullah, N. S. Angkon, Md. Shohrab Hossain)
+- Status: Manuscript, IEEE Access format
+- Abstract: Tests whether data-flow-graph (DFG) attention still helps transformers detect vulnerabilities once decompilation has replaced every name with tokens like `class_336`. Across CodeBERT, GraphCodeBERT and UniXcoder, the DFG gave no consistent benefit over text-only encoding.
+- Page:
+- Highlights:
+  - Built an APK-to-function pipeline (JADX → Androguard developer-code filter → Tree-sitter → DFG extraction → transformer scoring)
+  - Released a DFG-annotated corpus of 199,960 functions from LVDAndro, Draper/VDISC, Juliet and Devign, plus a deduplication script
+  - Compared six configurations over three paired seeds on 18,541 duplicate-filtered test samples; all fell within 0.63 points of each other, and text-only matched or beat DFG-aware attention
+  - Showed that the DFG's fewer-false-negatives trade-off can be matched by simply moving the text-only model's threshold
+  - Error analysis: functions with machine-generated names were missed about twice as often, consistent with graph edges losing meaning once names are gone
+  - Deployed on 13 real apps (23,005 functions) with a recall-oriented threshold; code: [Triple-Transformer-APK-Defense](https://github.com/abdullah2142/Triple-Transformer-APK-Defense), corpus on [Kaggle](https://www.kaggle.com/datasets/hasanmahmudabdullah/dfgdataset2)
+
+<!-- ### HMM-Guided Hybrid Network Steganography
 - DOI:
 - Author status:
 - Status: In progress
@@ -80,14 +99,8 @@
 - Author status:
 - Status: In progress
 - Abstract: Evaluates the viability, performance overhead and carbon-footprint reduction of ultra-minimal Wayland desktops built directly on bare-bones server distributions.
-- Page:
+- Page: -->
 
-### An Empirical Study of Data Flow Graphs in Transformers for Decompiled Android Malware
-- DOI:
-- Author status:
-- Status: In progress
-- Abstract: Shows that structural graph augmentations fail to improve Android malware detection in code transformers, because decompilation strips meaningful identifier names and leaves structural noise.
-- Page:
 
 
 ## Experience
@@ -110,7 +123,7 @@
   - Applied PR best practices, branching strategies and workflow automation in the team SDLC
 
 ### United International University
-- Date: Spring 2024 – Fall 2024
+- Date: Feb 2024 – Fall 2025
 - Role: Undergraduate Assistant & Grader
 - Location: Dhaka, BD
 - Work: Academic support for "Introduction to Computer Systems" and "OOP"; grading for "Digital Logic Design".
@@ -119,7 +132,7 @@
   - Graded assignments with tutors, ensuring fair and accurate evaluation
 
 ### DeskGamers
-- Date: Jul – Sep 2022
+- Date: Jul 2022 – Sep 2022
 - Role: Content Writer
 - Location: Delhi, IND
 - Work: Beta-tested video games, reported bugs and gameplay issues, and wrote articles for the company website.
@@ -134,7 +147,7 @@
 
 ### SentinelGo
 - Type: Project
-- Repo:
+- Repo: https://github.com/blankInPajamas/SentinelGo
 - Category: Security
 - Summary: Self-hosted SIEM. A modular Go pipeline (collector → parser → storage → detector → alerting) that normalises multi-format logs into one event schema.
 - Tech: Go, Syslog/SSH log parsing, Event correlation, REST API
@@ -146,7 +159,7 @@
 
 ### PacketSniff
 - Type: Project
-- Repo:
+- Repo: https://github.com/blankInPajamas/PacketSniff
 - Category: Security
 - Summary: Network packet analyser with a live dashboard. A Scapy capture daemon streams parsed frames over Redis and WebSockets to every open browser.
 - Tech: Django, Django Channels, Scapy, Redis, WebSockets, Daphne, Chart.js, Tailwind CSS
@@ -158,7 +171,7 @@
 
 ### Homelab
 - Type: Project
-- Repo:
+- Repo: https://github.com/blankInPajamas/homelab
 - Category: Infrastructure
 - Summary: Self-hosted, Docker Compose infrastructure behind Nginx with subdomain routing, TLS termination and a default-deny firewall.
 - Tech: Docker, Nginx, ufw/iptables, Prometheus, Grafana, Ubuntu Server
