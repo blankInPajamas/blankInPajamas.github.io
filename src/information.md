@@ -21,10 +21,10 @@
 # Profile
 - Name: Ishmam Ahmed
 - Handle: blankInPajamas
-- Headline: Working with covert channels, and wardens that catch them.
+- Headline: Covert channels, and wardens that catch them.
 - Tagline: Information hiding & network security
 - Picture: img/ishmam-pfp-plushie.png
-- Picture alt: Plushie-style portrait of Ishmam Ahmed
+- Picture alt: Portrait of Ishmam Ahmed
 - Email: ahmedishmam59@gmail.com
 - ORCID: https://orcid.org/0009-0005-6133-6995
 - Google Scholar: https://scholar.google.com/citations?user=HhiJjDcAAAAJ&hl=en&oi=sra
@@ -65,7 +65,7 @@
 ### Exploiting Transition-Associated Redundant CELT Frames for Data Embedding in the Opus Audio Codec
 - DOI: https://dx.doi.org/10.2139/ssrn.7694979
 - Author status: First Author (with A.S.K.Pathan)
-- Status: Submitted to SPIN 2027
+- Status: Under review, SPIN 2027 (preprint)
 - Abstract: A bounded covert channel hidden in the zero-padded tail that libopus emits during CELT-to-SILK mode transitions.
 - Page:
 - Highlights:
@@ -106,6 +106,15 @@
 ## Experience
 <!-- Fields: Date, Role, Location, Work (one line), Highlights (list) -->
 
+### United International University
+- Date: Present
+- Role: Research Assistant
+- Location: Dhaka, BD
+- Work: Research project on the security of agentic coding agents across the AI-DLC, under Mr. Azizur Rahman Anik.
+- Highlights:
+  - Building and testing a security-tool pipeline (Gitleaks, Trivy, Semgrep, SonarQube, NMAP) for web-based applications
+  - Ran the pipeline on open-source projects, generated security reports and mapped them to OWASP Top 10 Web Vulnerabilities
+
 ### Dataedge Limited
 - Date: Present
 - Role: Business Application Intern
@@ -113,7 +122,7 @@
 - Work: Real-time data visualisation for a bank using Grafana and MSSQL.
 
 ### FastFlowUp
-- Date:
+- Date: Dec 2025 – Jan 2026
 - Role: SDLC Workshop Trainee (DevOps)
 - Location: Dhaka, BD
 - Work: Two-week training program with the real-life project "Doyat", a Grammarly-inspired Bangla writing assistant.
