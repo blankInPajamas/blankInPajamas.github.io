@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  GENERATED FILE — do not edit index.html by hand.
+  Edit src/information.md (content) or src/template.html (structure), then run:
+      node src/build.js
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} — {{tagline}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{site-url}}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{name}} — {{tagline}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{site-url}}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{{json-ld}}</script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <header class="mast">
+        <a class="mast-link" href="#about-me"><span class="mast-name">{{name}}</span></a>
+        <span class="mast-handle">@{{handle}}</span>
+      </header>
+
+      {{picture}}
+
+      <h1 class="hero">{{headline}}</h1>
+      <p class="tagline"><span class="typed" style="--chars: {{tagline-chars}}">{{tagline}}</span></p>
+
+      <nav class="nav" aria-label="Sections">
+        <ol>
+          {{nav}}
+        </ol>
+      </nav>
+
+      <ul class="contacts">
+          {{contacts}}
+      </ul>
+
+      <footer class="foot">
+        <span aria-hidden="true">— — —</span>
+        <span>© {{year}} {{handle}}</span>
+      </footer>
+    </aside>
+
+    <main class="content">
+      {{sections}}
+    </main>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

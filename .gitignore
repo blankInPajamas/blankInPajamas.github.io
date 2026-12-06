@@ -1,0 +1,24 @@
+# Claude Code / AI assistant local settings
+.claude/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (not needed for the build, ignored in case it is added later)
+node_modules/
+npm-debug.log*
+
+# Logs, temp and local env files
+*.log
+*.tmp
+.env
+.env.*
