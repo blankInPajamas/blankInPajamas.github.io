@@ -368,12 +368,19 @@ function build() {
     })
     .join("\n      ");
 
+  // Contact rows, styled like the navbar: muted key + link.
+  const lastSeg = (u) => decodeURIComponent(String(u).replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop());
+  const crow = (key, url, label, extra = "") =>
+    `<li><span class="k">${esc(key)}</span>${link(url, `${label}${isExternal(url) ? " ↗" : ""}`)}${extra}</li>`;
+  const linkedinUrl = has(p.linkedin) && (/^https?:/.test(p.linkedin) ? p.linkedin : `https://www.linkedin.com/in/${p.linkedin.replace(/^\/|\/$/g, "")}`);
+  const orcidUrl = has(p.orcid) && (/^https?:/.test(p.orcid) ? p.orcid : `https://orcid.org/${p.orcid}`);
   const contacts = [
-    has(p.email) && `<li><a href="mailto:${esc(p.email)}" data-copy="${esc(p.email)}">${esc(p.email)}</a><span class="copied" aria-live="polite"></span></li>`,
-    has(p.github) && `<li>${link(p.github, "GitHub ↗")}</li>`,
-    has(p.linkedin) && `<li>${link(/^https?:/.test(p.linkedin) ? p.linkedin : `https://www.linkedin.com/in/${p.linkedin.replace(/^\/|\/$/g, "")}`, "LinkedIn ↗")}</li>`,
-    has(p["google-scholar"]) && `<li>${link(p["google-scholar"], "Scholar ↗")}</li>`,
-    has(p.orcid) && `<li>${link(/^https?:/.test(p.orcid) ? p.orcid : `https://orcid.org/${p.orcid}`, "ORCID ↗")}</li>`,
+    has(p.email) &&
+      `<li><span class="k">email</span><a href="mailto:${esc(p.email)}" data-copy="${esc(p.email)}">${esc(p.email)}</a><span class="copied" aria-live="polite"></span></li>`,
+    has(p.github) && crow("github", p.github, lastSeg(p.github)),
+    linkedinUrl && crow("linkedin", linkedinUrl, lastSeg(linkedinUrl)),
+    has(p["google-scholar"]) && crow("scholar", p["google-scholar"], "Google Scholar"),
+    orcidUrl && crow("orcid", orcidUrl, lastSeg(orcidUrl)),
   ]
     .filter(Boolean)
     .join("\n          ");

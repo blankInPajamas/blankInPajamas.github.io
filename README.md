@@ -85,7 +85,8 @@ Rules:
 - Values support `[text](url)`, `**bold**`, `*italic*` and `` `code` ``.
 - In long text fields (Paragraph, Summary, Abstract, Work), `<br>` starts a new paragraph.
 - `Home:` in the Profile lists the sections shown on the default view (e.g. `About me, Research`).
-  On wide screens they appear side by side; clicking another section shows it on its own.
+  On wide screens they appear side by side. Clicking any navbar item shows only that section;
+  clicking your name at the top returns to the side-by-side view.
 - About me is shown by default. On desktop the left column stays fixed and the right side shows one
   section at a time; on small screens every section is shown one after another.
 

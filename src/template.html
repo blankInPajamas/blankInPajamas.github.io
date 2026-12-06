@@ -30,7 +30,7 @@
   <div class="layout">
     <aside class="side">
       <header class="mast">
-        <a class="mast-link" href="#about-me"><span class="mast-name">{{name}}</span></a>
+        <a class="mast-link" href="./" data-home-link><span class="mast-name">{{name}}</span></a>
         <span class="mast-handle">@{{handle}}</span>
       </header>
 
@@ -49,14 +49,15 @@
           {{contacts}}
       </ul>
 
-      <footer class="foot">
-        <span aria-hidden="true">— — —</span>
-        <span>© {{year}} {{handle}}</span>
-      </footer>
     </aside>
 
     <main class="content{{home-class}}" data-home="{{home}}">
       {{sections}}
+
+      <footer class="foot">
+        <span aria-hidden="true">— — —</span>
+        <span>© {{year}} {{handle}}</span>
+      </footer>
     </main>
   </div>
 

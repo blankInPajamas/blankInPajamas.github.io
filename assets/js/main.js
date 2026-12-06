@@ -1,5 +1,6 @@
 // Portfolio — plain JS, no dependencies.
 // 1. Two-pane navigation: show one section at a time (desktop), driven by the URL hash.
+//    On phones every section is shown and the sticky bar tracks the scroll position.
 // 2. Click-to-copy email.
 // 3. Lazy play/pause for project videos.
 
@@ -17,19 +18,33 @@
 
   /* ---------- 1. sections ---------- */
 
-  function show(id, fromNav) {
-    var target = document.getElementById(id);
-    if (!target || !target.classList.contains("panel")) id = defaultId;
+  // Mark one navbar link as current; on phones also scroll it into view in the bar.
+  function setCurrent(id) {
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute("data-nav") === id;
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+      if (on && !desktop.matches) {
+        var bar = a.closest("ol");
+        var ar = a.getBoundingClientRect();
+        var br = bar.getBoundingClientRect();
+        bar.scrollBy({ left: ar.left - br.left - (br.width - ar.width) / 2, behavior: "smooth" });
+      }
+    });
+  }
 
-    var isHome = id === defaultId;
+  // No (valid) hash = home view: the "Home:" sections side by side.
+  // A navbar click (#research, #about-me, …) shows only that one section.
+  function show(id, fromNav) {
+    var target = id && document.getElementById(id);
+    var isHome = !target || !target.classList.contains("panel");
+    if (isHome) id = defaultId;
+
     main.classList.toggle("home", isHome && home.length > 1);
     panels.forEach(function (p) {
       p.classList.toggle("active", isHome ? home.indexOf(p.id) !== -1 : p.id === id);
     });
-    navLinks.forEach(function (a) {
-      if (a.getAttribute("data-nav") === id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
+    setCurrent(id);
 
     if (!fromNav) return;
     var title = document.getElementById(id + "-title");
@@ -54,12 +69,42 @@
     });
   });
 
+  // The name at the top returns to the home view.
+  document.querySelectorAll("[data-home-link]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (!desktop.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (location.hash) history.pushState(null, "", location.pathname + location.search);
+      show("", true);
+    });
+  });
+
   // Back/forward buttons and hand-typed hashes.
   window.addEventListener("hashchange", function () {
     if (!desktop.matches) return;
     show(location.hash.slice(1), true);
     requestAnimationFrame(function () { window.scrollTo(0, 0); });
   });
+
+  // Phones: every section is on one page, so the bar follows the scroll position.
+  var spy = null;
+  function onLayoutChange() {
+    if (desktop.matches) {
+      if (spy) { spy.disconnect(); spy = null; }
+      show(location.hash.slice(1), false);
+    } else if (!spy && "IntersectionObserver" in window) {
+      spy = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.id); });
+        },
+        { rootMargin: "-30% 0px -65% 0px" } // a thin band near the top third of the screen
+      );
+      panels.forEach(function (p) { spy.observe(p); });
+    }
+  }
+  onLayoutChange();
+  if (desktop.addEventListener) desktop.addEventListener("change", onLayoutChange);
+  else if (desktop.addListener) desktop.addListener(onLayoutChange);
 
   /* ---------- 1b. project filters ---------- */
 
